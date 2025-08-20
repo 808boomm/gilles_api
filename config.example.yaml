@@ -1,0 +1,36 @@
+# Rename to config.yaml and adjust.
+exchange:
+  id: binance
+  api_key: ""      # only for live trading
+  secret: ""       # only for live trading
+  password: ""     # some exchanges need this
+  sandbox: false   # if supported by exchange
+
+mode:
+  paper: true      # paper trading if true, live if false
+  dry_run: true    # if live=false and dry_run=true, print without placing
+
+symbols: ["BTC/USDT"]
+timeframe: "1m"      # e.g. 1m, 5m, 15m, 1h, 4h
+lookback_candles: 500  # number of candles to fetch each loop
+
+strategy:
+  name: EMA_Cross   # EMA_Cross or RSI_Reversion
+  params:
+    fast: 9
+    slow: 21
+    allow_short: false
+
+risk:
+  starting_balance_usdt: 10000
+  max_position_risk_pct: 1.0    # % of balance to risk per trade (stop-based sizing)
+  max_leverage: 1
+  fee_pct: 0.05                  # 0.05% per side
+  slippage_pct: 0.02             # 0.02% slippage per fill
+  stop_loss_pct: 0.5             # 0.5% from entry
+  take_profit_pct: 1.0           # 1.0% from entry
+  trailing_stop_pct: 0.0         # 0 disables trailing
+
+loop:
+  poll_seconds: 5                # wait between checks when running
+  align_to_candle: true          # wait until a new candle before acting
